@@ -24,7 +24,7 @@ gyro_inc = (gz - b0) * F / (1 + s) * (gt - prev_gt) * 0.000256 * pi / 180;
 course = (1 - K) * course_odom + K * (course + gyro_inc);
 ```
 
-`gz` and `gt` are the raw rate and timestamp from `readRawData()`, which is why the program is generated as JavaScript. Every cycle logs `t, theta_l, theta_r, gz, bias, course, i, gt`: the line of the README plus the waypoint index and the gyro timestamp, which gives the exact `dt`.
+`gz` and `gt` are the raw rate and timestamp from `readRawData()`, which is why the program is generated as JavaScript. Every cycle logs `t, theta_l, theta_r, gz, bias, course, i, gt` plus the waypoint index and the gyro timestamp, which gives the exact `dt`.
 
 **Loop period.** The loop runs at 51.6 ms, not 10 ms, because reading the raw gyro and both encoders, setting the motors and logging take that long. So τ = K·dt / (1 − K) is 2.5 s for `K = 0.98`, 52 ms for `0.5` and 1 ms for `0.02`: run 1 should follow the gyro for a few seconds after a knock, and runs 2 and 3 should follow only the encoders.
 
